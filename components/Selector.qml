@@ -172,29 +172,33 @@ ListView {
         case Qt.Key_Down:
         case Qt.Key_Right:
             moveCursor(speed, selectedIndex + step);
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_K:
         case Qt.Key_H:
         case Qt.Key_Up:
         case Qt.Key_Left:
             moveCursor(speed, selectedIndex - step);
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_Tab:
             moveCursor(speed, wrapIndex(selectedIndex + step));
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_Backtab:
             moveCursor(speed, wrapIndex(selectedIndex - step));
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_D:
             moveCursor(speed * big, selectedIndex + big);
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_U:
             moveCursor(speed * big, selectedIndex - big);
+            activateIndex(selectedIndex);
             break;
         case Qt.Key_Space:
         case Qt.Key_Return:
-            activateIndex(selectedIndex);
-            break;
         case Qt.Key_Escape:
             Qt.quit();
             break;
