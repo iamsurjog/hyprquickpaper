@@ -64,7 +64,7 @@ Example `colors.json`
 }
 ```
 
-Also add your wallpaper changing commands to the `commands.sh` file. Selecting a wallpaper runs the command with the path to the wallpaper passed as the first argument. An example on how to use it with swww or wpaperd is given.
+Also add your wallpaper changing commands to the `select.sh` and the `switch.sh` file. Selecting or switching to a wallpaper runs the command with the path to the wallpaper passed as the first argument. An example on how to use it with swww or wpaperd is given.
 
 ```bash
 swww img $1 -t grow --transition-duration 1
@@ -84,6 +84,7 @@ You can change the number of pictures cached async at the same time by changing 
 - `number_of_pictures` - the number of pictures that are shown on the screen at a time.
 - `height` - height of the thumbnails.
 - `x_factor` - a digital shift that tilts a shape sideways.
+- `keep_open` - Option to keep selector open even after selecting wallpaper
 
 ## Usage
 
