@@ -76,9 +76,13 @@ PanelWindow {
         config: config_file.adapter
         colors: colors_file.adapter
         selectedIndex: 0
+        onSwitched: (path, i) => {
+            current_wallpaper.save(path.replace("//", "/"));
+            Quickshell.execDetached(["bash", Quickshell.shellPath("switch.sh"), path.replace(/ /g, "\\ ")]);
+        }
         onSelected: (path, i) => {
             current_wallpaper.save(path.replace("//", "/"));
-            Quickshell.execDetached(["bash", Quickshell.shellPath("commands.sh"), path.replace(/ /g, "\\ ")]);
+            Quickshell.execDetached(["bash", Quickshell.shellPath("select.sh"), path.replace(/ /g, "\\ ")]);
             if (!config.keep_open)
                 Qt.quit();
         }

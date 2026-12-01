@@ -14,6 +14,7 @@ ListView {
     property real speed: 5000
 
     signal selected(path: string, i: int)
+    signal switched(path: string, i: int)
     orientation: ListView.Horizontal
     spacing: 4
     clip: true
@@ -119,6 +120,14 @@ ListView {
             contentX = clampX(itemStart - (width - step));
     }
 
+    function switchIndex(i) {
+        if (count <= 0)
+            return;
+
+        const targetIndex = clampIndex(i);
+        switched(root.model.get(targetIndex).filePath, targetIndex);
+    }
+
     function activateIndex(i) {
         if (count <= 0)
             return;
@@ -172,33 +181,35 @@ ListView {
         case Qt.Key_Down:
         case Qt.Key_Right:
             moveCursor(speed, selectedIndex + step);
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_K:
         case Qt.Key_H:
         case Qt.Key_Up:
         case Qt.Key_Left:
             moveCursor(speed, selectedIndex - step);
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_Tab:
             moveCursor(speed, wrapIndex(selectedIndex + step));
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_Backtab:
             moveCursor(speed, wrapIndex(selectedIndex - step));
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_D:
             moveCursor(speed * big, selectedIndex + big);
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_U:
             moveCursor(speed * big, selectedIndex - big);
-            activateIndex(selectedIndex);
+            switchIndex(selectedIndex);
             break;
         case Qt.Key_Space:
         case Qt.Key_Return:
+            activateIndex(selectedIndex);
+            break;
         case Qt.Key_Escape:
             Qt.quit();
             break;
